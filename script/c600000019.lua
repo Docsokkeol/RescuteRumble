@@ -47,5 +47,5 @@ end
 function s.efilter(c)
 	if not c:IsEquipCard() then return false end
 	local ec=c:GetEquipTarget()
-	return Duel.IsExistingTarget(s.gyfilter,c:GetControler(),LOCATION_HAND|LOCATION_GRAVE,0,1,nil,ec)
+	return Duel.IsExistingMatchingCard(s.gyfilter,c:GetControler(),LOCATION_HAND|LOCATION_GRAVE,0,1,nil,ec)
 end
