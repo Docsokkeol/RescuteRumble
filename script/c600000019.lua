@@ -13,7 +13,7 @@ function s.flipcon(e,tp,eg,ep,ev,re,r,rp)
 	--Here those are if turn player can activate a skill, they haven't used this effect this turn, and if at least 1 card on board passes the filter 
 	return aux.CanActivateSkill(tp)
 		and not Duel.HasFlagEffect(tp,id)
-		--and Duel.IsExistingMatchingCard(s.efilter,tp,LOCATION_SZONE,0,1,nil)
+		and Duel.IsExistingMatchingCard(s.efilter,tp,LOCATION_SZONE,0,1,nil)
 end
 
 --Function that handles the operation of the activation
