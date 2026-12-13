@@ -61,7 +61,7 @@ end
 
 --Filter function to determine if legal target for the position eff is on board
 function s.pfilter(c)
-	return c:IsFaceup() and c:IsCanChangePosition()
+	return c:IsCanChangePosition()
 end
 --Condition function of the position effect, here it requires the player being able to activate a skill,
 --the player not having used the effect this turn, and there being a legal target
@@ -77,7 +77,7 @@ function s.pop(tp)
 	--If there is a targeted card
 	if tc then
 		--Change the battle position
-		Duel.ChangePosition(tc,POS_FACEUP_DEFENSE,0,POS_FACEUP_ATTACK,0)
+		Duel.ChangePosition(tc,POS_FACEUP_DEFENSE,POS_FACEUP_DEFENSE,POS_FACEUP_ATTACK,POS_FACEUP_ATTACK,true)
 		--Update the once per turn flag
 		Duel.RegisterFlagEffect(tp,id+100,RESET_PHASE|PHASE_END,0,1)
 	end
