@@ -74,7 +74,9 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 			g:Sub(sg)
 			--Duel.SendtoGrave(g,REASON_EFFECT)
 			Duel.SpecialSummonComplete()
-			Debug.Message(tc:GetAttack())
+			if tc:IsType(TYPE_GEMINI) then
+				Duel.Summon(tp,tc,true,nil)
+			end
 		--end
 	end
 	--Shuffle, and apply the can only summon from ed once restriction to tp
