@@ -32,7 +32,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	local em=tc:GetEquipTarget()
 	--Select equip in grave
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_EQUIP)
-	local gc=Duel.SelectMatchingCard(tp,s.gyfilter,tp,LOCATION_GRAVE,0,1,1,nil,em):GetFirst()
+	local gc=Duel.SelectMatchingCard(tp,s.gyfilter,tp,LOCATION_HAND|LOCATION_GRAVE,0,1,1,nil,em):GetFirst()
 
 	if Duel.SendtoGrave(tc,REASON_EFFECT)==1 then
 		Duel.Equip(tp,gc,em)
@@ -47,5 +47,5 @@ end
 function s.efilter(c)
 	if not c:IsEquipCard() then return false end
 	local ec=c:GetEquipTarget()
-	return Duel.IsExistingTarget(s.gyfilter,c:GetControler(),LOCATION_GRAVE,0,1,nil,ec)
+	return Duel.IsExistingTarget(s.gyfilter,c:GetControler(),LOCATION_HAND|LOCATION_GRAVE,0,1,nil,ec)
 end
