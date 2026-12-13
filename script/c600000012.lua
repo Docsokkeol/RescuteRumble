@@ -35,30 +35,31 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	--If g had more than 0 cards
 	if #g>0 then
 		--If there are no zones to summon to, send the cards to grave
-		if ft<=0 then
-			Duel.SendtoGrave(g,REASON_EFFECT)
+		--if ft<=0 then
+		--	Duel.SendtoGrave(g,REASON_EFFECT)
 		--If there are more zones than cards to summon
-		elseif ft>=#g then
-			--For each card in the group, summon it, and apply the cannot attack this turn restriction
-			for tc in g:Iter() do
-				if Duel.SpecialSummonStep(tc,0,tp,tp,false,false,POS_FACEUP) then
-					local e1=Effect.CreateEffect(e:GetHandler())
-					e1:SetDescription(3206)
-					e1:SetType(EFFECT_TYPE_SINGLE)
-					e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_CLIENT_HINT)
-					e1:SetCode(EFFECT_CANNOT_ATTACK)
-					e1:SetReset(RESETS_STANDARD_PHASE_END)
-					tc:RegisterEffect(e1)
-				end
-			end
-			Duel.SpecialSummonComplete()
+		--elseif ft>=#g then
+		--	--For each card in the group, summon it, and apply the cannot attack this turn restriction
+		--	for tc in g:Iter() do
+		--		if Duel.SpecialSummonStep(tc,0,tp,tp,false,false,POS_FACEUP) then
+		--			local e1=Effect.CreateEffect(e:GetHandler())
+		--			e1:SetDescription(3206)
+		--			e1:SetType(EFFECT_TYPE_SINGLE)
+		--			e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_CLIENT_HINT)
+		--			e1:SetCode(EFFECT_CANNOT_ATTACK)
+		--			e1:SetReset(RESETS_STANDARD_PHASE_END)
+		--			tc:RegisterEffect(e1)
+		--		end
+		--	end
+		--	Duel.SpecialSummonComplete()
 		--If there is a non-zero amount of zones, but fewer than the number of cards to be summoned
-		else
+		--else
 			--Have the user choose which monsters to summon
 			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SPSUMMON)
-			local sg=g:Select(tp,ft,ft,nil)
+			local sg=g:Select(tp,0,1,true)
 			--Loop over those, summon them, and apply the cannot attack this turn restriction
-			for tc in sg:Iter() do
+			tc=sg:GetFirst()
+			--for tc in sg:Iter() do
 				if Duel.SpecialSummonStep(tc,0,tp,tp,false,false,POS_FACEUP) then
 					local e1=Effect.CreateEffect(e:GetHandler())
 					e1:SetDescription(3206)
@@ -68,12 +69,13 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 					e1:SetReset(RESETS_STANDARD_PHASE_END)
 					tc:RegisterEffect(e1)
 				end
-			end
+			--end
 			--Remove the summoned monsters from the group, and send the rest to grave
 			g:Sub(sg)
-			Duel.SendtoGrave(g,REASON_EFFECT)
+			--Duel.SendtoGrave(g,REASON_EFFECT)
 			Duel.SpecialSummonComplete()
-		end
+			Debug.Message(tc:GetAttack())
+		--end
 	end
 	--Shuffle, and apply the can only summon from ed once restriction to tp
 	Duel.ShuffleDeck(tp)
@@ -84,6 +86,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	e2:SetOperation(s.spop)
 	e2:SetReset(RESET_PHASE|PHASE_END)
 	Duel.RegisterEffect(e2,tp)
+
 end
 
 --Filter function to determine if target is legal
