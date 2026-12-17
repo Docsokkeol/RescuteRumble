@@ -45,6 +45,7 @@ end
 
 --Filter function to determine if legal target is on board
 function s.filter(c)
-	return c:IsEquipTrap() and c:IsSSetable()
+	--Limit Code isn't being treated as an equip trap, so added an exception
+	return (c:IsEquipTrap() or c:IsCode(86607583)) and c:IsSSetable()
 end
 
