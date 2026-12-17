@@ -17,7 +17,7 @@ function s.initial_effect(c)
 	--Sets the activation condition, cost, and limits to once per chain
 	e1:SetCondition(s.condition)
 	e1:SetCost(Cost.PayLP(500))
-	e1:SetCountLimit(1,0,EFFECT_COUNT_CODE_CHAIN)
+	e1:SetCountLimit(2)
 	--Sets targets and operation of the effect
 	e1:SetTarget(s.nstg)
 	e1:SetOperation(s.flipop)
