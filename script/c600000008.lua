@@ -18,6 +18,7 @@ function s.initial_effect(c)
 	e1:SetCondition(s.condition)
 	e1:SetCost(s.cost)
 	e1:SetCountLimit(2)
+	e1:SetHintTiming(0,TIMING_BATTLE_END)
 	--Sets targets and operation of the effect
 	e1:SetTarget(s.nstg)
 	e1:SetOperation(s.flipop)
