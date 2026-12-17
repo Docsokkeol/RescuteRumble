@@ -16,7 +16,7 @@ function s.initial_effect(c)
 	e1:SetRange(LOCATION_SZONE)
 	--Sets the activation condition, cost, and limits to once per chain
 	e1:SetCondition(s.condition)
-	e1:SetCost(Cost.PayLP(500))
+	e1:SetCost(s.cost)
 	e1:SetCountLimit(2)
 	--Sets targets and operation of the effect
 	e1:SetTarget(s.nstg)
@@ -70,6 +70,14 @@ function s.condition(e,tp,eg,ep,ev,re,r,rp)
 	return ((tn==tp and Duel.IsMainPhase()) or (tn~=tp and Duel.IsBattlePhase())) 
 		and Duel.IsExistingMatchingCard(s.filter,tp,LOCATION_HAND,0,1,nil)
 		and Duel.GetCustomActivityCount(id,tp,ACTIVITY_SPSUMMON)==0
+end
+
+--Cost function
+function s.cost(e,tp,eg,ep,ev,re,r,rp,chk)
+	local c=e:GetHandler()
+	if chk==0 then return not c:HasFlagEffect(id) and Duel.CheckLPCost(tp,500) end
+	c:RegisterFlagEffect(id,RESET_CHAIN,0,1)
+	Duel.PayLPCost(tp,500)
 end
 
 --Filter function
