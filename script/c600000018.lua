@@ -46,5 +46,5 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 end
 
 function s.filter(c)
-	return c:IsFaceUp()
+	return c:IsFaceup()
 end
