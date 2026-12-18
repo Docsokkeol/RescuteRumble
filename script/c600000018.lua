@@ -14,7 +14,8 @@ function s.flipcon(e,tp,eg,ep,ev,re,r,rp)
 	return aux.CanActivateSkill(tp)
 		and not Duel.HasFlagEffect(tp,id)
 		and Duel.GetLP(tp)>=500
-		and Duel.IsPlayerCanDraw(tp,1)
+		and Duel.GetFieldGroupCount(tp,LOCATION_DECK,0)>0
+		and Duel.IsExistingMatchingCard(s.filter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,nil)
 end
 
 --Function that handles the operation of the activation
@@ -36,11 +37,14 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	local g=Duel.GetDecktopGroup(tp,1)
 	local tc=g:GetFirst()
 	
-	if tc:IsCode(ac) and tc:IsAbleToHand() then
-		Duel.DisableShuffleCheck()
-		Duel.SendtoHand(tc,nil,REASON_EFFECT)
-		Duel.ShuffleHand(tp)
-	else
-		Duel.ShuffleDeck(tp)
+	if tc:IsCode(ac) then
+		local dc=Duel.SelectMatchingCard(tp,s.filter,tp,LOCATION_FIELD,LOCATION_FIELD,1,1,nil):GetFirst()
+		Duel.Destroy(dc,REASON_EFFECT)
 	end
+
+	Duel.ShuffleDeck(tp)
+end
+
+function s.filter(c)
+	return c:IsFaceUp()
 end
