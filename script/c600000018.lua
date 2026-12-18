@@ -38,7 +38,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	local tc=g:GetFirst()
 	
 	if tc:IsCode(ac) then
-		local dc=Duel.SelectMatchingCard(tp,s.filter,tp,LOCATION_FIELD,LOCATION_FIELD,1,1,nil):GetFirst()
+		local dc=Duel.SelectMatchingCard(tp,s.filter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,1,nil):GetFirst()
 		Duel.Destroy(dc,REASON_EFFECT)
 	end
 
