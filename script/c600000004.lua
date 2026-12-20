@@ -38,6 +38,8 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	local scalenum=Duel.AnnounceNumber(tp,table.unpack(t))
 	--Move to the pendulum zone
 	Duel.MoveToField(c,tp,tp,LOCATION_PZONE,POS_FACEUP,true)
+	--Remove from skill zone
+	Duel.Hint(HINT_SKILL_REMOVE,tp,c:GetOriginalCode())
 	--Create effect to change left scale to the selected scalenum
 	local e1=Effect.CreateEffect(c)
 	e1:SetType(EFFECT_TYPE_SINGLE)
