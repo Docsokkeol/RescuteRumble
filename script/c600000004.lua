@@ -4,7 +4,7 @@
 local s,id=GetID()
 function s.initial_effect(c)
 	--Add the Skill and Pendulum procedures
-	aux.AddSkillProcedure(c,1,true,s.flipcon,s.flipop)
+	aux.AddSkillProcedure(c,2,true,s.flipcon,s.flipop)
 	Pendulum.AddProcedure(c,false)
 end
 

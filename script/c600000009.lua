@@ -4,7 +4,7 @@
 local s,id=GetID()
 function s.initial_effect(c)
 	--Add the Skill procedure
-	aux.AddSkillProcedure(c,1,true,s.flipcon,s.flipop)
+	aux.AddSkillProcedure(c,2,true,s.flipcon,s.flipop)
 end
 
 --Function to determine if the skill can be flipped

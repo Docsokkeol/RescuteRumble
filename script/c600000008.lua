@@ -4,7 +4,7 @@
 local s,id=GetID()
 function s.initial_effect(c)
 	--Add the Skill procedure
-	aux.AddContinuousSkillProcedure(c,1,false,true)
+	aux.AddContinuousSkillProcedure(c,4,false,true)
 	--Create the normal summon effect
 	local e1=Effect.CreateEffect(c)
 	--It's a quick effect that can activate freely
