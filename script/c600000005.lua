@@ -29,7 +29,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	--Pay cost
 	s.cost(e,tp,eg,ep,ev,re,r,rp,1)
 	--Count the number of legal targets
-	local gc=Duel.GetMatchingGroupCount(s.filter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD)
+	local gc=Duel.GetMatchingGroupCount(s.filter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,nil)
 	--Have user target a number of cards that passes the filter on either players board, and store them as tg
 	local tg=Duel.SelectMatchingCard(tp,s.filter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,gc,nil)
 	--If there is a targeted card
