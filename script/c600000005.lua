@@ -28,15 +28,20 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.RegisterFlagEffect(tp,id,RESET_PHASE|PHASE_END,0,1)
 	--Pay cost
 	s.cost(e,tp,eg,ep,ev,re,r,rp,1)
-	--Have user target exactly 1 card that passes the filter on either players board, and store it as tc
-	local tc=Duel.SelectMatchingCard(tp,s.filter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,1,nil):GetFirst()
+	--Count the number of legal targets
+	local gc=Duel.GetMatchingGroupCount(s.filter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD)
+	--Have user target a number of cards that passes the filter on either players board, and store them as tg
+	local tg=Duel.SelectMatchingCard(tp,s.filter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,gc,nil)
 	--If there is a targeted card
-	if tc then
-		--Get a list of the counters the targeted card holds
-		local counterlist=tc:GetAllCounters()
-		--Loop over the list of counters, and add the amount of that counter that it already holds (doubling the count)
-		for key,value in pairs(counterlist) do
-			tc:AddCounter(key,value,true)
+	if #tg > 0 then
+		--Loop over all the targeted cards
+		for tc in g:Iter() do
+			--Get a list of the counters the targeted card holds
+			local counterlist=tc:GetAllCounters()
+			--Loop over the list of counters, and add the amount of that counter that it already holds (doubling the count)
+			for key,value in pairs(counterlist) do
+				tc:AddCounter(key,value,true)
+			end
 		end
 	end
 end
