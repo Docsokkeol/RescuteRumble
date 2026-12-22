@@ -35,7 +35,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	--If there is a targeted card
 	if #tg > 0 then
 		--Loop over all the targeted cards
-		for tc in g:Iter() do
+		for tc in tg:Iter() do
 			--Get a list of the counters the targeted card holds
 			local counterlist=tc:GetAllCounters()
 			--Loop over the list of counters, and add the amount of that counter that it already holds (doubling the count)
