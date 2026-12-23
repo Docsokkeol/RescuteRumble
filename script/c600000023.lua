@@ -37,6 +37,7 @@ end
 
 function s.condition(e,tp,eg,ep,ev,re,r,rp)
 	local tc=eg:GetFirst()
+	Debug.Message(re)
 	return tc:IsType(TYPE_GEMINI) and tc:CanSummonOrSet(true,nil)
 end
 
