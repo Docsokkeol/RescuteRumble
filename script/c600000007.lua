@@ -34,7 +34,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	if tc then
 		if Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEDOWN,true) then
 			tc:SetStatus(STATUS_SET_TURN,true)
-
+			Duel.ConfirmCards(1-tp,tc)
 			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TODECK)
 			local td=Duel.SelectMatchingCard(tp,Card.IsAbleToDeck,tp,LOCATION_HAND,0,1,1,nil)
 			if #td>0 then
