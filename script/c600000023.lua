@@ -37,13 +37,14 @@ end
 
 function s.condition(e,tp,eg,ep,ev,re,r,rp)
 	local tc=eg:GetFirst()
-	Debug.Message(r)
 	return tc:IsType(TYPE_GEMINI) and tc:CanSummonOrSet(true,nil) and not tc:IsGeminiStatus()
 end
 
 function s.operation(e,tp,eg,ep,ev,re,r,rp)
 	local tc=eg:GetFirst()
 	if tc:IsGeminiStatus() then return end
-	Duel.Hint(HINT_CARD,tp,id)
-	Duel.Summon(tp,tc,true,nil)
+	if Duel.SelectEffectYesNo(tp,tc,aux.Stringid(id,0)) then
+		Duel.Hint(HINT_CARD,tp,id)
+		Duel.Summon(tp,tc,true,nil)
+	end
 end
