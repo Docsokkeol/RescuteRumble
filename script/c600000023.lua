@@ -42,10 +42,8 @@ function s.condition(e,tp,eg,ep,ev,re,r,rp)
 end
 
 function s.operation(e,tp,eg,ep,ev,re,r,rp)
-	Duel.Hint(HINT_SKILL_FLIP,tp,id|(1<<32))
-	Duel.Hint(HINT_CARD,tp,id)
-
 	local tc=eg:GetFirst()
 	if tc:IsGeminiStatus() then return end
+	Duel.Hint(HINT_CARD,tp,id)
 	Duel.Summon(tp,tc,true,nil)
 end
