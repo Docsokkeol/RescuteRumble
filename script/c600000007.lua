@@ -31,19 +31,16 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SET)
 	local tc=Duel.SelectMatchingCard(tp,s.filter,tp,LOCATION_DECK,0,1,1,nil):GetFirst()
-	if tc then
-		if Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEDOWN,true) then
-			tc:SetStatus(STATUS_SET_TURN,true)
-			Duel.ConfirmCards(1-tp,tc)
-			Duel.RaiseEvent(tc,EVENT_SSET,e,0,tp,tp,0)
-			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TODECK)
-			local td=Duel.SelectMatchingCard(tp,Card.IsAbleToDeck,tp,LOCATION_HAND,0,1,1,nil)
-			if #td>0 then
-				Duel.DisableShuffleCheck()
-				Duel.BreakEffect()
-				Duel.SendtoDeck(td,nil,SEQ_DECKBOTTOM,REASON_EFFECT)
-			end
-			
+	if tc and Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEDOWN,true) then
+		tc:SetStatus(STATUS_SET_TURN,true)
+		Duel.ConfirmCards(1-tp,tc)
+		Duel.RaiseEvent(tc,EVENT_SSET,e,0,tp,tp,0)
+		Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TODECK)
+		local td=Duel.SelectMatchingCard(tp,Card.IsAbleToDeck,tp,LOCATION_HAND,0,1,1,nil)
+		if #td>0 then
+			Duel.DisableShuffleCheck()
+			Duel.BreakEffect()
+			Duel.SendtoDeck(td,nil,SEQ_DECKBOTTOM,REASON_EFFECT)
 		end
 	end
 end
