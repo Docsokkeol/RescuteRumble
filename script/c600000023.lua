@@ -43,7 +43,7 @@ function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
 end
 
 function s.filter(c,tp)
-	return c:IsFaceup() and c:IsType(TYPE_GEMINI) and not c:IsGeminiStatus() and not c:IsSummonType(SUMMON_TYPE_GEMINI)
+	return c:IsFaceup() and c:IsType(TYPE_GEMINI) and not c:IsGeminiStatus() and c:IsSummonPlayer(tp)
 end
 
 function s.condition(e,tp,eg,ep,ev,re,r,rp)
