@@ -37,7 +37,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	local td=Duel.SelectMatchingCard(tp,Card.IsAbleToDeck,tp,LOCATION_HAND,0,1,1,nil)
 	if #td==0 then return end	
 
-	if Duel.SSet(tp,g)>0 then
+	if Duel.SendtoGrave(g,REASON_EFFECT)>0 then
 		Duel.DisableShuffleCheck()
 		Duel.BreakEffect()
 		Duel.SendtoDeck(td,nil,SEQ_DECKBOTTOM,REASON_EFFECT)
