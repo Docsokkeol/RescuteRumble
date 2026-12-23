@@ -29,20 +29,29 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	e1:SetProperty(EFFECT_FLAG_CANNOT_DISABLE+EFFECT_FLAG_UNCOPYABLE)
 	e1:SetCode(EVENT_SUMMON_SUCCESS)
 	e1:SetRange(0x5f)
+	e1:SetTarget(s.target)
 	e1:SetCondition(s.condition)
 	e1:SetOperation(s.operation)
 	Duel.RegisterEffect(e1,tp)
 end
 
+function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
+	if chk==0 then return true end
+	if #eg>0 then
+		Duel.SetTargetCard(eg:GetFirst())
+	end
+end
+
+function s.filter(c,tp)
+	return c:IsFaceup() and c:IsType(TYPE_GEMINI) and not tc:IsGeminiStatus() and not c:IsSummonType(SUMMON_TYPE_GEMINI)
+end
 
 function s.condition(e,tp,eg,ep,ev,re,r,rp)
-	local tc=eg:GetFirst()
-	return tc:IsType(TYPE_GEMINI) and tc:CanSummonOrSet(true,nil) and not tc:IsGeminiStatus()
+	return eg:IsExists(s.filter,1,nil,tp)
 end
 
 function s.operation(e,tp,eg,ep,ev,re,r,rp)
-	local tc=eg:GetFirst()
-	if tc:IsGeminiStatus() then return end
+	local tc=Duel.GetTargetCards(e)
 	if Duel.SelectEffectYesNo(tp,tc,aux.Stringid(id,0)) then
 		Duel.Hint(HINT_CARD,tp,id)
 		Duel.Summon(tp,tc,true,nil)
