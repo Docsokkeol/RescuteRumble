@@ -17,7 +17,7 @@ function s.flipcon(e,tp,eg,ep,ev,re,r,rp)
 	return aux.CanActivateSkill(tp)
 		and not Duel.HasFlagEffect(tp,id)
 		and Duel.IsExistingMatchingCard(s.filter,tp,LOCATION_DECK,0,1,nil)
-		and Duel.IsExistingMatchingCard(aux.TRUE,tp,LOCATION_HAND,0,1,nil)
+		and Duel.IsExistingMatchingCard(Card.IsAbleToDeck,tp,LOCATION_HAND,0,1,nil)
 end
 
 --Function that handles the operation of the activation
@@ -35,6 +35,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 		if Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEDOWN,true) then
 			tc:SetStatus(STATUS_SET_TURN,true)
 			Duel.ConfirmCards(1-tp,tc)
+			Duel.RaiseEvent(tc,EVENT_SSET,e,0,tp,tp,0)
 			Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TODECK)
 			local td=Duel.SelectMatchingCard(tp,Card.IsAbleToDeck,tp,LOCATION_HAND,0,1,1,nil)
 			if #td>0 then
@@ -42,7 +43,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 				Duel.BreakEffect()
 				Duel.SendtoDeck(td,nil,SEQ_DECKBOTTOM,REASON_EFFECT)
 			end
-			Duel.RaiseEvent(tc,EVENT_SSET,e,0,tp,tp,0)
+			
 		end
 	end
 end
