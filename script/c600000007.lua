@@ -31,11 +31,11 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_SET)
 	local g=Duel.SelectMatchingCard(tp,s.filter,tp,LOCATION_DECK,0,1,1,nil)
-	if #g==0 return end
+	if #g==0 then return end
 
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_TODECK)
 	local td=Duel.SelectMatchingCard(tp,Card.IsAbleToDeck,tp,LOCATION_HAND,0,1,1,nil)
-	if #td==0 return end	
+	if #td==0 then return end	
 
 	if Duel.SSet(tp,g)>0 then
 		Duel.DisableShuffleCheck()
