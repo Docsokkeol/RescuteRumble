@@ -46,6 +46,6 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Hint(HINT_CARD,tp,id)
 
 	local tc=eg:GetFirst()
-	if tc:IsGeminiStatus() then return
+	if tc:IsGeminiStatus() then return end
 	Duel.Summon(tp,tc,true,nil)
 end
