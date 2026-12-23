@@ -51,7 +51,7 @@ function s.condition(e,tp,eg,ep,ev,re,r,rp)
 end
 
 function s.operation(e,tp,eg,ep,ev,re,r,rp)
-	local tc=Duel.GetTargetCards(e):GetFirst()
+	local tc=eg:GetFirst()
 	if Duel.SelectEffectYesNo(tp,tc,aux.Stringid(id,0)) then
 		Duel.Hint(HINT_CARD,tp,id)
 		Duel.Summon(tp,tc,true,nil)
