@@ -61,19 +61,13 @@ function s.reptg(e,tp,eg,ep,ev,re,r,rp,chk)
 		replcg:Clear()
 		local g=eg:Filter(s.repfilter,e:GetHandler(),tp)
 		
-		if #g>0 then local tc=g:Select(tp,0,1,true) end
+		if #g>1 then g=g:Select(tp,0,1,true) end
 		
-		if tc then 
+		for tc in g:Iter() do
 			Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEUP,true)
-			Duel.ChangePosition(tc,POS_FACEDOWN)
-			Duel.RaiseEvent(tc,EVENT_SSET,e,REASON_EFFECT,tp,tp,0)
 		end
-
-		--for tc in g:Iter() do
-		--	Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEUP,true)
-		--end
-		--Duel.ChangePosition(g,POS_FACEDOWN)
-		--Duel.RaiseEvent(g,EVENT_SSET,e,REASON_EFFECT,tp,tp,0)
+		Duel.ChangePosition(g,POS_FACEDOWN)
+		Duel.RaiseEvent(g,EVENT_SSET,e,REASON_EFFECT,tp,tp,0)
 		replcg:Merge(g)
 		return true
 	end
