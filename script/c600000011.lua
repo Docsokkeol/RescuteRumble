@@ -50,7 +50,8 @@ function s.fcon(e,tp,eg,ep,ev,re,r,rp)
 	local tc=re:GetHandler()
 	--Effect passes the filter if it is a flip effect, the monster is controlled by the owner of the skill, and is face up, 
 	--and this effect haven't been applied to a monster with the same name
-	return re:IsHasType(EFFECT_TYPE_FLIP)
+	--Enneacrafts have flip effs that are incorrectly coded as trigger effs, so an exception is made
+	return (re:IsHasType(EFFECT_TYPE_FLIP) or (tc:Setcode()==SET_ENNEACRAFT and re:IsHasType(EFFECT_TYPE_TRIGGER_F)))
 		and tc:GetControler()==tp
 		and tc:IsFaceup()
 		and Duel.GetFlagEffect(tp,id+tc:GetOriginalCode())==0
