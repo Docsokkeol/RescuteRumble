@@ -65,8 +65,9 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 		--Add hint that the once per duel eff has been used
 		local e3=Effect.CreateEffect(e:GetHandler())
 		e3:SetType(EFFECT_TYPE_SINGLE)
-		e3:SetProperty(EFFECT_FLAG_CLIENT_HINT)
+		e3:SetProperty(EFFECT_FLAG_PLAYER_TARGET+EFFECT_FLAG_CLIENT_HINT)
 		e3:SetDescription(aux.Stringid(id,1))
+		e3:SetTargetRange(1,0)
 		Duel.RegisterEffect(e3,tp)
 		
 		return
