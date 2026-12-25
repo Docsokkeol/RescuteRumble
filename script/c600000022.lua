@@ -67,12 +67,19 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 	Duel.RegisterEffect(e1,tp)
 
 	local n=Duel.GetFlagEffect(tp,id)
+	
+	local oh=e:GetLabelObject()
+	if oh then
+		oh:Reset()
+	end
 
 	local e2=Effect.CreateEffect(e:GetHandler())
 	e2:SetType(EFFECT_TYPE_SINGLE)
 	e2:SetProperty(EFFECT_FLAG_PLAYER_TARGET+EFFECT_FLAG_CLIENT_HINT)
-	e2:SetDescription(aux.Stringid(id,0+n))
+	e2:SetDescription(aux.Stringid(id,n-1))
 	e2:SetTargetRange(1,0)
 	Duel.RegisterEffect(e2,tp)
+
+	e:SetLabelObject(e2)
 end
 
