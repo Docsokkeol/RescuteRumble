@@ -40,6 +40,14 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 			if op==0 then tc:UpdateLevel(1) end
 			if op==1 then tc:UpdateLevel(-1) end
 		end
+
+		--Add hint that the once per duel eff has been used
+		local e1=Effect.CreateEffect(e:GetHandler())
+		e1:SetType(EFFECT_TYPE_SINGLE)
+		e1:SetProperty(EFFECT_FLAG_CLIENT_HINT)
+		e1:SetDescription(aux.Stringid(id,3))
+		Duel.RegisterEffect(e1,tp)
+		
 		return
 	end
 

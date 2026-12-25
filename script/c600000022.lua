@@ -65,5 +65,13 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 	e1:SetCountLimit(1)
 	e1:SetReset(RESET_PHASE|PHASE_END)
 	Duel.RegisterEffect(e1,tp)
+
+	local n=Duel.GetFlagEffect(tp,id)
+
+	local e2=Effect.CreateEffect(e:GetHandler())
+	e2:SetType(EFFECT_TYPE_SINGLE)
+	e2:SetProperty(EFFECT_FLAG_CLIENT_HINT)
+	e2:SetDescription(aux.Stringid(id,0+n))
+	Duel.RegisterEffect(e2,tp)
 end
 
