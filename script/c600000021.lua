@@ -31,7 +31,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	local op=Duel.SelectOption(tp,aux.Stringid(id,0),aux.Stringid(id,1))
 	
 	--If user haven't done so this duel, ask if they wish to apply it to all cards they control
-	if not Duel.HasFlagEffect(tp,id+100) and Duel.SelectYesNo(tp,aux.Stringid(id,0)) then
+	if not Duel.HasFlagEffect(tp,id+100) and Duel.SelectYesNo(tp,aux.Stringid(id,2)) then
 		--Set the once per duel flag
 		Duel.RegisterFlagEffect(tp,id+100,0,0,0)
 		local tg=Duel.GetMatchingGroup(s.filter,tp,LOCATION_MZONE,0,nil)
