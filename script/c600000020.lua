@@ -61,7 +61,7 @@ function s.reptg(e,tp,eg,ep,ev,re,r,rp,chk)
 		replcg:Clear()
 		local g=eg:Filter(s.repfilter,e:GetHandler(),tp)
 		
-		if #g>0 then local tc=g:Select(tp,0,1,true)
+		if #g>0 then local tc=g:Select(tp,0,1,true) end
 		
 		if tc then 
 			Duel.MoveToField(tc,tp,tp,LOCATION_SZONE,POS_FACEUP,true)
