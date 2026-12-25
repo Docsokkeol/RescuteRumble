@@ -22,17 +22,26 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	--Show the card activation
 	Duel.Hint(HINT_CARD,tp,id)
 	local c=e:GetHandler()
-	local e1=Effect.CreateEffect(c)
-	e1:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
-	e1:SetCode(EFFECT_SEND_REPLACE)
-	e1:SetRange(LOCATION_MZONE)
-	e1:SetTarget(s.reptg)
-	e1:SetValue(s.repval)
-	e1:SetCountLimit(1)
+	
+	local e1=Effect.CreateEffect(e:GetHandler())
+	e1:SetType(EFFECT_TYPE_FIELD)
+	e1:SetProperty(EFFECT_FLAG_PLAYER_TARGET+EFFECT_FLAG_OATH)
+	e1:SetCode(EFFECT_CANNOT_SPECIAL_SUMMON)
+	e1:SetTargetRange(1,0)
+	e1:SetTarget(s.splimit)
 	Duel.RegisterEffect(e1,tp)
+
+	local e2=Effect.CreateEffect(c)
+	e2:SetType(EFFECT_TYPE_FIELD+EFFECT_TYPE_CONTINUOUS)
+	e2:SetCode(EFFECT_SEND_REPLACE)
+	e2:SetRange(LOCATION_MZONE)
+	e2:SetTarget(s.reptg)
+	e2:SetValue(s.repval)
+	e2:SetCountLimit(1)
+	Duel.RegisterEffect(e2,tp)
 	local g=Group.CreateGroup()
 	g:KeepAlive()
-	e1:SetLabelObject(g)
+	e2:SetLabelObject(g)
 end
 
 function s.repfilter(c,tp)
@@ -64,4 +73,8 @@ end
 
 function s.repval(e,c)
 	return e:GetLabelObject():IsContains(c)
+end
+
+function s.splimit(e,c,sump,sumtype,sumpos,targetp,se)
+	return not se:GetHandler():IsTrapCard()
 end
