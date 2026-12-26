@@ -24,7 +24,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Hint(HINT_CARD,tp,id)
 
 	--OPT flips can't be destroyed
-	--local c=e:GetHandler()
+	local c=e:GetHandler()
 	--local e1=Effect.CreateEffect(c)
 	--e1:SetType(EFFECT_TYPE_FIELD)
 	--e1:SetCode(EFFECT_INDESTRUCTABLE_COUNT)
