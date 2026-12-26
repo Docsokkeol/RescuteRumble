@@ -54,7 +54,7 @@ function s.fcon(e,tp,eg,ep,ev,re,r,rp)
 	return (re:IsHasType(EFFECT_TYPE_FLIP) or (tc:Setcode()==SET_ENNEACRAFT and re:IsHasType(EFFECT_TYPE_TRIGGER_F)))
 		and tc:GetControler()==tp
 		and tc:IsFaceup()
-		and tc:IsStatus(STATUS_BATTLE_RESULT)
+		and not tc:IsStatus(STATUS_BATTLE_RESULT)
 		and Duel.GetFlagEffect(tp,id)==0
 		--and Duel.GetFlagEffect(tp,id+tc:GetOriginalCode())==0
 end
