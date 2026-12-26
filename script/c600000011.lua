@@ -24,16 +24,16 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	Duel.Hint(HINT_CARD,tp,id)
 
 	--OPT flips can't be destroyed
-	local c=e:GetHandler()
-	local e1=Effect.CreateEffect(c)
-	e1:SetType(EFFECT_TYPE_FIELD)
-	e1:SetCode(EFFECT_INDESTRUCTABLE_COUNT)
-	e1:SetRange(0x5f)
-	e1:SetTargetRange(LOCATION_MZONE,0)
-	e1:SetCountLimit(1)
-	e1:SetValue(function(_,_,r) return r&REASON_BATTLE==REASON_BATTLE end)
-	e1:SetTarget(function(_,c) return c:IsType(TYPE_FLIP) end)
-	Duel.RegisterEffect(e1,tp)
+	--local c=e:GetHandler()
+	--local e1=Effect.CreateEffect(c)
+	--e1:SetType(EFFECT_TYPE_FIELD)
+	--e1:SetCode(EFFECT_INDESTRUCTABLE_COUNT)
+	--e1:SetRange(0x5f)
+	--e1:SetTargetRange(LOCATION_MZONE,0)
+	--e1:SetCountLimit(1)
+	--e1:SetValue(function(_,_,r) return r&REASON_BATTLE==REASON_BATTLE end)
+	--e1:SetTarget(function(_,c) return c:IsType(TYPE_FLIP) end)
+	--Duel.RegisterEffect(e1,tp)
 	
 	--Flips face-down after resolution
 	local e2=Effect.CreateEffect(c)
@@ -54,7 +54,8 @@ function s.fcon(e,tp,eg,ep,ev,re,r,rp)
 	return (re:IsHasType(EFFECT_TYPE_FLIP) or (tc:Setcode()==SET_ENNEACRAFT and re:IsHasType(EFFECT_TYPE_TRIGGER_F)))
 		and tc:GetControler()==tp
 		and tc:IsFaceup()
-		and Duel.GetFlagEffect(tp,id+tc:GetOriginalCode())==0
+		and Duel.GetFlagEffect(tp,id:GetOriginalCode())==0
+		--and Duel.GetFlagEffect(tp,id+tc:GetOriginalCode())==0
 end
 
 --Function to handle the operation of the flip face-down effect
@@ -68,6 +69,7 @@ function s.fop(e,tp,eg,ep,ev,re,r,rp)
 	if Duel.SelectEffectYesNo(tp,cf,aux.Stringid(id,0)) then
 		Duel.ChangePosition(cf,POS_FACEDOWN_DEFENSE)
 		--After the effect has been applied, register a flag that the effect has been applied this turn
-		Duel.RegisterFlagEffect(tp,id+cf:GetOriginalCode(),RESET_PHASE|PHASE_END,0,1)
+		Duel.RegisterFlagEffect(tp,id,RESET_PHASE|PHASE_END,0,1)
+		--Duel.RegisterFlagEffect(tp,id+cf:GetOriginalCode(),RESET_PHASE|PHASE_END,0,1)
 	end
 end
