@@ -27,7 +27,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	--Update the once per turn flag
 	Duel.RegisterFlagEffect(tp,id,RESET_PHASE|PHASE_END,0,1)
 	--Pay cost
-	Duel.PayLPCost(tp,500)
+	--Duel.PayLPCost(tp,500)
 	--Declare a card
 	Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_CODE)
 	s.announce_filter={TYPE_EXTRA,OPCODE_ISTYPE,OPCODE_NOT}
@@ -40,6 +40,7 @@ function s.flipop(e,tp,eg,ep,ev,re,r,rp)
 	if tc:IsCode(ac) then
 		local dc=Duel.SelectMatchingCard(tp,s.filter,tp,LOCATION_ONFIELD,LOCATION_ONFIELD,1,1,nil):GetFirst()
 		Duel.Destroy(dc,REASON_EFFECT)
+	else Duel.SetLP(tp,Duel.GetLP(tp)-500)
 	end
 
 	Duel.ShuffleDeck(tp)
